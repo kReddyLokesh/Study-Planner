@@ -27,7 +27,7 @@ builder.Services.AddAuthentication("Bearer")
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes("your-super-secret-key"))
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"] ?? "ThisIsA32CharacterLongSecretKey1234"))
         };
     });
 
@@ -39,16 +39,21 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
-}
-if (app.Environment.IsDevelopment())
-{
     app.UseDeveloperExceptionPage(); // ✅ shows 500 error details
 }
 
-// Middleware
 app.UseHttpsRedirection();
 app.UseCors(x => x.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
+app.UseAuthentication();
 app.UseAuthorization();
+
+// Auto-redirect browser root to Angular Study Planner on http://localhost:4200
+app.MapGet("/", ctx =>
+{
+    ctx.Response.Redirect("http://localhost:4200");
+    return Task.CompletedTask;
+});
+
 app.MapControllers();
 
 app.Run();

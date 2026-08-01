@@ -1,0 +1,12 @@
+# Build & Bin outputs
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Node & Angular
+studyplanner/node_modules/
+studyplanner/dist/
+studyplanner/.angular/
+config.bat
+node_modules

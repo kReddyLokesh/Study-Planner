@@ -73,6 +73,14 @@ if (app.Environment.IsDevelopment())
 app.UseCors("AllowAll");
 app.UseAuthentication();
 app.UseAuthorization();
+
+// Auto-redirect browser root to Angular Study Planner on http://localhost:4200
+app.MapGet("/", ctx =>
+{
+    ctx.Response.Redirect("http://localhost:4200");
+    return Task.CompletedTask;
+});
+
 app.MapControllers();
 
 app.Run();

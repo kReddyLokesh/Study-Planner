@@ -1,0 +1,18 @@
+<div class="app-container">
+  <!-- Navigation Header -->
+  <app-navbar 
+    (openAddTask)="openAddTaskModal()"
+  ></app-navbar>
+
+  <!-- Angular Page Router Outlet -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Global Task Modal -->
+  <app-task-modal 
+    *ngIf="showTaskModal" 
+    [task]="selectedTaskForEdit"
+    (close)="showTaskModal = false"
+  ></app-task-modal>
+</div>
